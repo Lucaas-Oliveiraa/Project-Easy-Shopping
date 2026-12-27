@@ -1,0 +1,150 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Oswald', sans-serif; /* ALTERADO: Oswald com O maiúsculo */
+}
+
+.container {
+    display: flex;          /* NOVO: flexbox coloca esquerda e direita lado a lado */
+    min-height: 100vh;      /* ALTERADO: era height: 100vh (altura fixa) */
+    width: 100%;            /* ALTERADO: era 100vw (causava rolagem horizontal) */
+}
+
+.container-left {
+    flex: 3;                /* NOVO: ocupa 3 partes (60%) */
+    display: flex;          /* ALTERADO: era inline-block */
+    align-items: center;    /* NOVO: centraliza verticalmente (substitui o margin de 381px) */
+    padding: 0 5vw 0 10vw;  /* NOVO: substitui o margin: 381px 0 0 200px */
+    /* REMOVIDO: width: 60%, height: 100px e margin */
+}
+
+section {                   /* NOVO: limita a largura do bloco de texto */
+    width: 100%;
+    max-width: 600px;
+}
+
+.container-right {
+    flex: 2;                /* NOVO: ocupa 2 partes (40%) */
+    display: flex;          /* NOVO: nav em cima, imagem embaixo */
+    flex-direction: column; /* NOVO */
+    background: rgba(128, 128, 128, 0.16);
+    /* REMOVIDO: position: absolute, height: 100vh, width: 40% e inline-block */
+}
+
+aside {
+    flex: 1;                /* NOVO: ocupa o espaço que sobra embaixo do menu */
+    display: flex;          /* NOVO: centraliza a imagem */
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    /* REMOVIDO: position: relative, top: 25% e right: 130px */
+}
+
+img {                       /* NOVO: a imagem nunca passa do tamanho do container */
+    max-width: 100%;
+    height: auto;
+}
+
+nav {
+    display: flex;          /* NOVO: links lado a lado */
+    flex-wrap: wrap;        /* NOVO: quebra linha se não couber */
+    gap: 16px 41px;         /* NOVO: substitui o margin-right dos links */
+    padding: 24px 57px;     /* NOVO: substitui o top e left com position: relative */
+    /* REMOVIDO: position: relative, top: 24px e left: 57px */
+}
+
+a {
+    font-weight: 400;
+    font-size: clamp(18px, 2vw, 28px); /* ALTERADO: fonte se adapta à tela (mín 18px, máx 28px) */
+    line-height: 100%;
+    color: #5D5D7D;
+    text-decoration: none;  /* NOVO: tira o sublinhado do link */
+    cursor: pointer;        /* MOVIDO: estava no nav */
+    /* REMOVIDO: width, height (não funcionam em inline) e margin */
+}
+
+h1 {
+    max-width: 368px;       /* ALTERADO: era width fixo */
+    font-weight: 400;
+    font-size: clamp(36px, 5vw, 70px); /* ALTERADO: fonte fluida (mín 36px, máx 70px) */
+    line-height: 1.15;      /* ALTERADO: era 80px fixo */
+    color: #5D5D7D;
+    /* REMOVIDO: height: 160px */
+}
+
+p {
+    max-width: 540px;       /* ALTERADO: era width fixo */
+    font-weight: 400;
+    font-size: clamp(16px, 1.8vw, 28px); /* ALTERADO: fonte fluida */
+    line-height: 1.7;       /* ALTERADO: era 48px fixo */
+    color: #5D5D7D;
+    margin-top: 15px;
+    text-align: justify;
+}
+
+button {
+    width: 269px;
+    max-width: 100%;        /* NOVO: nunca passa da largura da tela */
+    height: 62px;
+    border-radius: 30px;
+    box-shadow: 0px 10px 24px 0px #9499EA19;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 100%;
+    text-align: center;
+    margin-top: 15px;
+    background: #9499EA;
+    color: white;
+    border: none;           /* NOVO: tira a borda padrão do botão */
+    cursor: pointer;
+}
+
+@media screen and (max-width: 900px) {
+
+    .container {
+        flex-direction: column; /* NOVO: empilha esquerda em cima e direita embaixo */
+    }
+
+    .container-left {
+        flex: none;             /* NOVO */
+        justify-content: center;/* NOVO */
+        padding: 50px 30px;     /* ALTERADO */
+        /* REMOVIDO: display: block, width: 100%, height: 50vh e margin: 0 */
+    }
+
+    .container-right {
+        flex: none;             /* NOVO */
+        /* REMOVIDO: display: block, height: auto, width: 100%, position: static e padding */
+    }
+
+    aside {
+        padding: 40px 20px;     /* ALTERADO */
+        /* REMOVIDO: position: static e max-width: 90% (o img já cuida disso) */
+    }
+
+    nav {
+        display: none;          /* igual ao seu */
+    }
+
+    h1 {
+        font-size: 36px;
+        line-height: 52px;
+        max-width: none;        /* ALTERADO: era width: auto */
+        margin: 0;              /* ALTERADO: o padding do container-left já dá o espaço */
+        text-align: center;
+    }
+
+    p {
+        font-size: 14px;
+        line-height: 24px;
+        max-width: none;        /* ALTERADO: era width: auto */
+        margin: 15px 0;         /* ALTERADO: era 15px 40px */
+        text-align: center;
+    }
+
+    button {
+        margin: 0 auto;
+        display: block;
+    }
+}
